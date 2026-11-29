@@ -168,10 +168,10 @@ module.exports = {
     return request('/score/rank', true, 'get', data)
   },
   scoreRankBydate: (data) => {
-    return request('/score/rankBydate', true, 'get', data)
+    return request(COMMON_BASE_URL + subDomain + '/score/rankBydate', false, 'get', data)
   },
   scoreMyStatistics: (data) => {
-    return request('/score/myStatistics', true, 'get', data)
+    return request(COMMON_BASE_URL + subDomain + '/score/myStatistics', false, 'get', data)
   },
   expireScorestatistics: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/score/expireScorestatistics', false, 'post', data)
@@ -225,7 +225,7 @@ module.exports = {
     })
   },
   checkToken: (token) => {
-    return request('/user/check-token', true, 'get', {
+    return request(COMMON_BASE_URL + subDomain + '/user/check-token', false, 'get', {
       token
     })
   },
@@ -246,25 +246,25 @@ module.exports = {
     return request(url, true, 'post', data)
   },
   wxpay: (data) => {
-    return request('/pay/wx/wxapp', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/pay/wx/wxapp', false, 'post', data)
   },
   wxpayH5: data => {
-    return request('/pay/wx/h5', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/pay/wx/h5', false, 'post', data);
   },
   wxpayJsapi: (data) => {
-    return request('/pay/wx/jsapi', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/pay/wx/jsapi', false, 'post', data)
   },
   wxpayQrcode: data => {
-    return request('/pay/wx/qrcode', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/pay/wx/qrcode', false, 'post', data);
   },
   wxpayCode: data => {
-    return request('/pay/wx/paymentCode', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/pay/wx/paymentCode', false, 'post', data)
   },
   wxpayApp: data => {
-    return request('/pay/wx/app', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/pay/wx/app', false, 'post', data);
   },
   wxpayRequestMerchantTransfer: data => {
-    return request('/pay/wx/requestMerchantTransfer', true, 'get', data);
+    return request(COMMON_BASE_URL + subDomain + '/user/withdrawal/requestMerchantTransfer', false, 'get', data);
   },
   wxpayFOMO: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/pay/fomo/wxapp', false, 'post', data)
@@ -276,7 +276,7 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/pay/fomo/checkout', false, 'post', data)
   },
   wxpayFWS: (data) => {
-    return request('/pay/wxfws/wxapp', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/pay/wxfws/wxapp', false, 'post', data)
   },
   ttpay: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/pay/tt/microapp', false, 'post', data)
@@ -285,7 +285,7 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/pay/tt/ecpay', false, 'post', data)
   },
   payQuery: (token, outTradeId) => {
-    return request('/pay/query', true, 'get', { token, outTradeId })
+    return request(COMMON_BASE_URL + subDomain + '/pay/query', false, 'get', { token, outTradeId })
   },
   wxpaySaobei: (data) => {
     return request('/pay/lcsw/wxapp', true, 'post', data)
@@ -312,7 +312,7 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/pay/paypal/checkout', false, 'post', data)
   },
   alipay: (data) => {
-    return request('/pay/alipay/semiAutomatic/payurl', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/pay/alipay/semiAutomatic/payurl', false, 'post', data)
   },
   alipayMP: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/pay/alipay/gate/mp', false, 'post', data)
@@ -333,7 +333,7 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/pay/alipay/gate/pc', false, 'post', data)
   },
   kasipayH5: (data) => {
-    return request('/pay/kasipay/h5', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/pay/kasipay/h5', false, 'post', data)
   },
   hmpayJsapi: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/pay/sandpay/hmpay/jsapi', false, 'post', data)
@@ -805,7 +805,7 @@ module.exports = {
     })
   },
   randomNick: (len = '') => {
-    return request('/user/randomNick', true, 'get', {
+    return request(COMMON_BASE_URL + subDomain + '/user/randomNick', false, 'get', {
       len
     })
   },
@@ -815,17 +815,17 @@ module.exports = {
     })
   },
   userWxinfo: (token) => {
-    return request('/user/wxinfo', true, 'get', {
+    return request(COMMON_BASE_URL + subDomain + '/user/wxinfo', false, 'get', {
       token
     })
   },
   userAliappInfo: (token) => {
-    return request('/user/aliappInfo', true, 'get', {
+    return request(COMMON_BASE_URL + subDomain + '/user/aliappInfo', false, 'get', {
       token
     })
   },
   userAmount: (token) => {
-    return request('/user/amount', true, 'get', {
+    return request(COMMON_BASE_URL + subDomain + '/user/amount', false, 'get', {
       token
     })
   },
@@ -1013,10 +1013,10 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/region/analysis', false, 'post', { address })
   },
   cashLogs: (data) => {
-    return request('/user/cashLog', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/user/cashLog', false, 'post', data)
   },
   cashLogsV2: (data) => {
-    return request('/user/cashLog/v2', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/user/cashLog/v2', false, 'post', data)
   },
   cashLogsV3: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/user/cashLog/v2', false, 'post', data)
@@ -1028,7 +1028,7 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/user/statisticsComingOut', false, 'post', data)
   },
   payLogs: (data) => {
-    return request('/user/payLogs', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/user/payLogs', false, 'post', data)
   },
   rechargeSendRules: () => {
     return request(COMMON_BASE_URL + subDomain + '/user/recharge/send/rule', false, 'get')
@@ -1457,16 +1457,16 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/comment/del', false, 'post', data)
   },
   modifyUserInfo: (data) => {
-    return request('/user/modify', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/user/modify', false, 'post', data)
   },
   modifyUserInfoV2: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/user/modify', false, 'post', data)
   },
   bindSaleman: data => {
-    return request('/user/bindSaleman', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/user/bindSaleman', false, 'post', data)
   },
   modifyUserPassword: (token, pwdOld, pwdNew) => {
-    return request('/user/modify/password', true, 'post', { token, pwdOld, pwdNew })
+    return request(COMMON_BASE_URL + subDomain + '/user/modify/password', false, 'post', { token, pwdOld, pwdNew })
   },
   modifyUserPasswordByUserName: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/user/username/modifyPassword', false, 'post', data)
@@ -1650,7 +1650,7 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/user/loginout', false, 'get', { token })
   },
   userLogedList: (token) => {
-    return request('/user/logedUserList', true, 'get', { token })
+    return request(COMMON_BASE_URL + subDomain + '/user/logedUserList', false, 'get', { token })
   },
   userDelete: (token) => {
     return request(COMMON_BASE_URL + subDomain + '/user/delete', false, 'post', { token })
@@ -2127,13 +2127,13 @@ module.exports = {
     return request('/trtc/userSig', true, 'get', { token })
   },
   setPayPassword: (token, pwd) => {
-    return request('/user/paypwd/set', true, 'post', { token, pwd })
+    return request(COMMON_BASE_URL + subDomain + '/user/paypwd/set', false, 'post', { token, pwd })
   },
   modifyPayPassword: (token, pwdOld, pwdNew) => {
-    return request('/user/paypwd/modify', true, 'post', { token, pwdOld, pwdNew })
+    return request(COMMON_BASE_URL + subDomain + '/user/paypwd/modify', false, 'post', { token, pwdOld, pwdNew })
   },
   resetPayPassword: (mobile, code, pwd) => {
-    return request('/user/paypwd/reset', true, 'post', { mobile, code, pwd })
+    return request(COMMON_BASE_URL + subDomain + '/user/paypwd/reset', false, 'post', { mobile, code, pwd })
   },
   adPosition: key => {
     return request(COMMON_BASE_URL + subDomain + '/site/adPosition/info', false, 'get', { key })
@@ -2968,10 +2968,10 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/workingHours/project', false, 'get', { code })
   },
   bestpayProCreateOrder: data => {
-    return request('/pay/bestpay/proCreateOrder', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/pay/bestpay/proCreateOrder', false, 'post', data)
   },
   bestpayH5: data => {
-    return request('/pay/bestpay/h5', true, 'get', data)
+    return request(COMMON_BASE_URL + subDomain + '/pay/bestpay/h5', false, 'get', data)
   },
   shopIotDevices: data => {
     return request('/shopIot/devices', true, 'get', data)
