@@ -145,13 +145,13 @@ module.exports = {
     })
   },
   scoreLogs: (data) => {
-    return request('/score/logs', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/score/logs', false, 'post', data)
   },
   scoreDynamics: () => {
-    return request('/score/dynamics', true, 'get')
+    return request(COMMON_BASE_URL + subDomain + '/score/dynamics', false, 'get')
   },
   shareGroupGetScore: (code, referrer, encryptedData, iv) => {
-    return request('/score/share/wxa/group', true, 'post', {
+    return request(COMMON_BASE_URL + subDomain + '/score/share/wxa/group', false, 'post', {
       code,
       referrer,
       encryptedData,
@@ -162,10 +162,10 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/score/deduction/rules', false, 'get', { type })
   },
   scoreDailyFixedNum: token => {
-    return request('/score/dailyFixedNum', true, 'post', { token })
+    return request(COMMON_BASE_URL + subDomain + '/score/dailyFixedNum', false, 'post', { token })
   },
   scoreRank: (data) => {
-    return request('/score/rank', true, 'get', data)
+    return request(COMMON_BASE_URL + subDomain + '/score/rank', false, 'get', data)
   },
   scoreRankBydate: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/score/rankBydate', false, 'get', data)
@@ -306,7 +306,7 @@ module.exports = {
     return request('/pay/airwallex/wxapp', true, 'post', data)
   },
   wxSphGetpaymentparams: (token, orderId) => {
-    return request('/pay/wxsph/getpaymentparams', true, 'post', { token, orderId })
+    return request(COMMON_BASE_URL + subDomain + '/pay/wxsph/getpaymentparams', false, 'post', { token, orderId })
   },
   paypalCheckout: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/pay/paypal/checkout', false, 'post', data)
@@ -558,10 +558,10 @@ module.exports = {
     })
   },
   goodsReputation: (data) => {
-    return request('/shop/goods/reputation', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/shop/goods/reputation', false, 'post', data)
   },
   goodsReputationV2: (data) => {
-    return request('/shop/goods/reputation/v2', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/shop/goods/reputation/v2', false, 'post', data)
   },
   myBuyGoodsHis: (data) => {
     return request('/shop/goods/his/list', true, 'post', data)
@@ -610,7 +610,7 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/shop/goods/fav/delete', false, 'post', data)
   },
   goodsSeckillGrab: (token, goodsId, seconds) => {
-    return request('/goods/seckill/grab', true, 'post', { token, goodsId, seconds })
+    return request(COMMON_BASE_URL + subDomain + '/goods/seckill/grab', false, 'post', { token, goodsId, seconds })
   },
   coupons: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/discounts/coupons', false, 'get', data)
@@ -835,13 +835,13 @@ module.exports = {
     })
   },
   orderCreate: (data) => {
-    return request('/order/create', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/order/create', false, 'post', data)
   },
   orderList: (data) => {
-    return request('/order/list', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/order/list', false, 'post', data)
   },
   orderDetail: (token, id, hxNumber = '', peisongOrderId = '') => {
-    return request('/order/detail', true, 'get', {
+    return request(COMMON_BASE_URL + subDomain + '/order/detail', false, 'get', {
       id,
       token,
       hxNumber,
@@ -849,51 +849,51 @@ module.exports = {
     })
   },
   orderMtLocation: id => {
-    return request('/order/mtlocation', true, 'get', {
+    return request(COMMON_BASE_URL + subDomain + '/order/mtlocation', false, 'get', {
       id
     })
   },
   orderDelivery: (token, orderId) => {
-    return request('/order/delivery', true, 'post', {
+    return request(COMMON_BASE_URL + subDomain + '/order/delivery', false, 'post', {
       orderId,
       token
     })
   },
   orderReputation: (data) => {
-    return request('/order/reputation', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/order/reputation', false, 'post', data)
   },
   orderReputationList: (data) => {
-    return request('/order/listReputation', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/order/listReputation', false, 'post', data)
   },
   orderReputationDelete: (data) => {
-    return request('/order/reputation/delete', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/order/reputation/delete', false, 'post', data)
   },
   orderReputationModify: (data) => {
-    return request('/order/reputation/modify', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/order/reputation/modify', false, 'post', data)
   },
   orderClose: (token, orderId) => {
-    return request('/order/close', true, 'post', {
+    return request(COMMON_BASE_URL + subDomain + '/order/close', false, 'post', {
       orderId,
       token
     })
   },
   orderCloseV2: data => {
-    return request('/order/close', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/order/close', false, 'post', data)
   },
   orderDelete: (token, orderId) => {
-    return request('/order/delete', true, 'post', {
+    return request(COMMON_BASE_URL + subDomain + '/order/delete', false, 'post', {
       orderId,
       token
     })
   },
   orderPay: (token, orderId) => {
-    return request('/order/pay', true, 'post', {
+    return request(COMMON_BASE_URL + subDomain + '/order/pay', false, 'post', {
       orderId,
       token
     })
   },
   orderPayV2: data => {
-    return request('/order/pay', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/order/pay', false, 'post', data)
   },
   jdjlOrderPay: (token, _token, couponId = '') => {
     return request('/jdjl/payOrder', true, 'post', {
@@ -903,15 +903,18 @@ module.exports = {
     })
   },
   orderHX: (hxNumber) => {
-    return request('/order/hx', true, 'post', {
+    return request(COMMON_BASE_URL + subDomain + '/order/hx', false, 'post', {
       hxNumber
     })
   },
   orderHXV2: data => {
-    return request('/order/hx', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/order/hx', false, 'post', data)
+  },
+  orderHXV3: data => {
+    return request(COMMON_BASE_URL + subDomain + '/order/hx/v2', false, 'post', data)
   },
   orderSet: () => {
-    return request('/order/set', true, 'get')
+    return request(COMMON_BASE_URL + subDomain + '/order/set', false, 'get')
   },
   orderRefunds: (token, orderId) => {
     return request(COMMON_BASE_URL + subDomain + '/order/refund', false, 'get', {
@@ -1409,7 +1412,7 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/shop/subshop/pickPoints', false, 'post', data)
   },
   shopReputationList: (data) => {
-    return request('/shop/subshop/listReputation', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/shop/subshop/listReputation', false, 'post', data)
   },
   shopPicList: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/shop/subshop/shopPics', false, 'post', data)
@@ -1827,7 +1830,7 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/site/goods/dynamic', false, 'get', { type })
   },
   goodsDynamicV2: data => {
-    return request('/site/goods/dynamic/v2', true, 'get', data)
+    return request(COMMON_BASE_URL + subDomain + '/site/goods/dynamic/v2', false, 'get', data)
   },
   usersDynamic: (type) => {
     return request(COMMON_BASE_URL + subDomain + '/site/user/dynamic', false, 'get', { type })
@@ -1965,12 +1968,12 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/site/statistics', false, 'get')
   },
   orderStatistics: (token) => {
-    return request('/order/statistics', true, 'get', {
+    return request(COMMON_BASE_URL + subDomain + '/order/statistics', false, 'get', {
       token
     })
   },
   orderStatisticsv2: data => {
-    return request('/order/statistics', true, 'get', data)
+    return request(COMMON_BASE_URL + subDomain + '/order/statistics', false, 'get', data)
   },
   siteStatisticsSaleroom: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/site/statistics/saleroom', false, 'get', data)
@@ -2833,7 +2836,7 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/user/attendant/daysTimesAttendant/set', false, 'post', data)
   },
   userAttendantListReputation: data => {
-    return request('/user/attendant/listReputation', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/user/attendant/listReputation', false, 'post', data)
   },
   userAttendantShowPics: id => {
     return request(COMMON_BASE_URL + subDomain + '/user/attendant/showPics', false, 'get', { id })
@@ -2854,10 +2857,10 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/user/attendant/useful', false, 'post', data)
   },
   userAttendantOrderServing: (token, orderId) => {
-    return request('/order/serving', true, 'post', { token, orderId })
+    return request(COMMON_BASE_URL + subDomain + '/order/serving', false, 'post', { token, orderId })
   },
   userAttendantOrderRejectOrder: (token, orderId) => {
-    return request('/order/rejectOrder', true, 'post', { token, orderId })
+    return request(COMMON_BASE_URL + subDomain + '/order/rejectOrder', false, 'post', { token, orderId })
   },
   userAttendantOrderSuccess: (token, orderId) => {
     return request(COMMON_BASE_URL + subDomain + '/order/success', false, 'post', { token, orderId })
@@ -2868,8 +2871,8 @@ module.exports = {
   shopCategoryDetail: (id) => {
     return request(COMMON_BASE_URL + subDomain + '/shopCategory/info', false, 'get', { id })
   },
-  yudingStatistics: function yudingStatistics(day) {
-    return request('/shop/goods/yudingStatistics', true, 'get', { day });
+  yudingStatistics: (day) => {
+    return request(COMMON_BASE_URL + subDomain + '/shop/goods/yudingStatistics', false, 'get', { day })
   },
   contactList: () => {
     return request(COMMON_BASE_URL + subDomain + '/contact/list', false, 'get')
@@ -2926,16 +2929,16 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/listingInfo/removeGoods', false, 'post', data)
   },
   listingJoinList: data => {
-    return request('/listingInfo/joinList', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/listingInfo/joinList', false, 'post', data)
   },
   attendantAcceptOrder: data => {
-    return request('/order/acceptOrder', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/order/acceptOrder', false, 'post', data)
   },
   orderCancelOrderPeriod: data => {
-    return request('/order/cancelOrderPeriod', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/order/cancelOrderPeriod', false, 'post', data)
   },
   orderStartOrderPeriod: data => {
-    return request('/order/startOrderPeriod', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/order/startOrderPeriod', false, 'post', data)
   },
   shansongCourierInfo: data => {
     return request(COMMON_BASE_URL + subDomain + '/order/shansongCourierInfo', false, 'get', data)
@@ -2944,13 +2947,13 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/order/shansongOrderInfo', false, 'get', data)
   },
   userAttendantOrderStatistics: data => {
-    return request('/order/statisticsJishi', true, 'get', data)
+    return request(COMMON_BASE_URL + subDomain + '/order/statisticsJishi', false, 'get', data)
   },
   keloopOrderLogs: data => {
-    return request('/order/keloop/orderLogs', true, 'get', data)
+    return request(COMMON_BASE_URL + subDomain + '/order/keloop/orderLogs', false, 'get', data)
   },
   keloopCourierTag: data => {
-    return request('/order/keloop/courierTag', true, 'get', data)
+    return request(COMMON_BASE_URL + subDomain + '/order/keloop/courierTag', false, 'get', data)
   },
   workingHoursMySubmitLogs: data => {
     return request(COMMON_BASE_URL + subDomain + '/workingHours/mySubmitLogs', false, 'post', data)
@@ -2974,13 +2977,13 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/pay/bestpay/h5', false, 'get', data)
   },
   shopIotDevices: data => {
-    return request('/shopIot/devices', true, 'get', data)
+    return request(COMMON_BASE_URL + subDomain + '/shopIot/devices', false, 'get', data)
   },
   shopIotCmds: data => {
-    return request('/shopIot/cmds', true, 'get', data)
+    return request(COMMON_BASE_URL + subDomain + '/shopIot/cmds', false, 'get', data)
   },
   shopIotExecute: data => {
-    return request('/shopIot/execute', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/shopIot/execute', false, 'post', data)
   },
   wxTemplateNumberList: (token) => {
     return request(COMMON_BASE_URL + subDomain + '/wxTemplateNumber/list', false, 'get', { token })
