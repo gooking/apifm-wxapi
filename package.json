@@ -1,6 +1,6 @@
 {
     "name": "apifm-wxapi",
-    "version": "26.12.9",
+    "version": "26.12.12",
     "description": "接口升级",
     "main": "miniprogram_dist/index.js",
     "scripts": {

@@ -1242,7 +1242,7 @@ module.exports = {
     return request('/dfs/upload/list', true, 'post', { path })
   },
   uploadFileListV2: data => {
-    return request('/dfs/upload/list/v2', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/dfs/upload/list/v2', false, 'post', data)
   },
   galleryList: data => {
     return request(COMMON_BASE_URL + subDomain + '/dfs/gallery', false, 'post', data)
@@ -1478,7 +1478,7 @@ module.exports = {
     return request('/user/anonymous/info', true, 'get', { id })
   },
   uniqueId: (type = '') => {
-    return request('/uniqueId/get', true, 'get', { type })
+    return request(COMMON_BASE_URL + subDomain + '/uniqueId/get', false, 'get', { type })
   },
   sequence: (type = '', defValue = '') => {
     return request(COMMON_BASE_URL + subDomain + '/uniqueId/sequence', false, 'get', { type, defValue })
@@ -1532,11 +1532,11 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/json/highlight', true, 'post', data)
   },
   graphValidateCodeUrl: (key = Math.random()) => {
-    const _url = API_BASE_URL + '/' + subDomain + '/verification/pic/get?key=' + key
+    const _url = COMMON_BASE_URL + '/code?key=' + key
     return _url
   },
   graphValidateCodeCheck: (key = Math.random(), code) => {
-    return request('/verification/pic/check', true, 'post', { key, code })
+    return request(COMMON_BASE_URL + '/check', true, 'post', { key, code })
   },
   shortUrl: (url = '') => {
     return request('/common/short-url/shorten', false, 'post', { url })
@@ -2024,16 +2024,16 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/mtj/transfer/logs', true, 'post', data)
   },
   wxOpenAuthorization: (data) => {
-    return request('/user/wxsns/authorization', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/user/wxsns/authorization', false, 'post', data)
   },
   wxOpenRegister: (data) => {
-    return request('/user/wxsns/register', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/user/wxsns/register', false, 'post', data)
   },
   wxOpenBindOpenid: (data) => {
-    return request('/user/wxsns/bindOpenid/v2', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/user/wxsns/bindOpenid/v2', false, 'post', data)
   },
   wxOpenLogin: (data) => {
-    return request('/user/wxsns/login', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/user/wxsns/login', false, 'post', data)
   },
   userAttentioncheck: (token, uid) => {
     return request(COMMON_BASE_URL + subDomain + '/user/attention/check', false, 'get', {
