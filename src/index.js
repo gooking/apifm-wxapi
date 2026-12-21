@@ -1132,9 +1132,6 @@ module.exports = {
       })
     })
   },
-  uploadFileFromUrl: (remoteFileUrl = '', ext = '') => {
-    return request('/dfs/upload/url', true, 'post', { remoteFileUrl, ext })
-  },
   uploadFileFromUrlV2: data => {
     const _data = Object.assign(data, { subDomain })
     return request('https://oss.apifm.com/uploadByUrl', false, 'post', _data)
@@ -1142,9 +1139,6 @@ module.exports = {
   uploadFileFromUrlV22: data => {
     const _data = Object.assign(data, { subDomain })
     return request('https://dfs.apifm.com/uploadByUrl', false, 'post', _data)
-  },
-  uploadFileList: (path = '') => {
-    return request('/dfs/upload/list', true, 'post', { path })
   },
   uploadFileListV2: data => {
     return request(COMMON_BASE_URL + subDomain + '/dfs/upload/list/v2', false, 'post', data)
@@ -1178,41 +1172,20 @@ module.exports = {
   cmsCategoryDetail: (id) => {
     return request(COMMON_BASE_URL + subDomain + '/cms/category/info', false, 'get', { id })
   },
-  cmsArticles: (data) => {
-    return request('/cms/news/list', true, 'post', data)
-  },
-  cmsArticlesV2: (data) => {
-    return request('/cms/news/list/v2', true, 'post', data)
-  },
   cmsArticlesV3: (data) => {
     return request(CMS_BASE_URL + merchantId + '/cms/news/list/v2', true, 'post', data)
   },
   cmsArticleUsefulLogs: (data) => {
     return request(CMS_BASE_URL + merchantId + '/cms/news/useful/logs', false, 'post', data)
   },
-  cmsArticleDetail: (id) => {
-    return request('/cms/news/detail', true, 'get', { id })
-  },
-  cmsArticleDetailV2: (id, token = '') => {
-    return request('/cms/news/detail/v2', true, 'get', { id, token })
-  },
   cmsArticleDetailV3: data => {
     return request(CMS_BASE_URL + merchantId + '/cms/news/detail/v2', true, 'get', data)
-  },
-  cmsArticlePreNext: (id) => {
-    return request('/cms/news/preNext', true, 'get', { id })
   },
   cmsArticlePreNextV2: (id) => {
     return request(CMS_BASE_URL + merchantId + '/cms/news/preNext', true, 'get', { id })
   },
-  cmsArticleCreate: (data) => {
-    return request('/cms/news/put', true, 'post', data)
-  },
   cmsArticleCreateV2: (data) => {
     return request(CMS_BASE_URL + merchantId + '/cms/news/put', true, 'post', data)
-  },
-  cmsArticleDelete: (token, id) => {
-    return request('/cms/news/del', true, 'post', { token, id })
   },
   cmsArticleDeleteV2: (token, id) => {
     return request(CMS_BASE_URL + merchantId + '/cms/news/del', true, 'post', { token, id })
@@ -1220,35 +1193,29 @@ module.exports = {
   cmsArticleUseless: (data) => {
     return request(CMS_BASE_URL + merchantId + '/cms/news/useful', false, 'post', data)
   },
-  cmsArticleModifyExtNumber: (data) => {
-    return request('/cms/news/modifyExtNumber', true, 'post', data)
-  },
   cmsArticleModifyExtNumberV2: (data) => {
     return request(CMS_BASE_URL + merchantId + '/cms/news/modifyExtNumber', true, 'post', data)
   },
   newsOwnerUserViewStatistics: (data) => {
-    return request('/newsOwnerUserViewStatistics/list', true, 'post', data)
+    return request(CMS_BASE_URL + subDomain + '/newsOwnerUserViewStatistics/list', false, 'post', data)
   },
   cmsPage: (key) => {
     return request(COMMON_BASE_URL + subDomain + '/cms/page/info/v2', true, 'get', { key })
-  },
-  cmsTags: () => {
-    return request('/cms/tags/list', true, 'get', {  })
   },
   cmsTagsV2: data => {
     return request(CMS_BASE_URL + merchantId + '/newsTag/list', true, 'post', data)
   },
   cmsNewsSignUsers: (data) => {
-    return request('/newsSign/signUsers', true, 'post', data)
+    return request(CMS_BASE_URL + subDomain + '/newsSign/signUsers', false, 'post', data)
   },
   cmsNewsSignOnline: (data) => {
-    return request('/newsSign/signOnline', true, 'post', data)
+    return request(CMS_BASE_URL + subDomain + '/newsSign/signOnline', false, 'post', data)
   },
   cmsNewsSignOffline: (data) => {
-    return request('/newsSign/signOffline', true, 'post', data)
+    return request(CMS_BASE_URL + subDomain + '/newsSign/signOffline', false, 'post', data)
   },
   cmsNewsSignCheck: (token, newsId) => {
-    return request('/newsSign/check', true, 'get', { token, newsId })
+    return request(CMS_BASE_URL + subDomain + '/newsSign/check', false, 'get', { token, newsId })
   },
   invoiceList: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/invoice/list', false, 'post', data)
@@ -1258,18 +1225,6 @@ module.exports = {
   },
   invoiceDetail: (token, id) => {
     return request(COMMON_BASE_URL + subDomain + '/invoice/info', false, 'get', { token, id })
-  },
-  depositList: (data) => {
-    return request('/deposit/list', true, 'post', data)
-  },
-  payDeposit: (data) => {
-    return request('/deposit/pay', true, 'post', data)
-  },
-  depositInfo: (token, id) => {
-    return request('/deposit/info', true, 'get', { token, id })
-  },
-  depositBackApply: (token, id) => {
-    return request('/deposit/back/apply', true, 'post', { token, id })
   },
   depositListV2: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/deposit/list', false, 'post', data)
@@ -1341,22 +1296,19 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/shop/fav/delete', false, 'post', { token, shopId })
   },
   userAttendantFavPut: (token, attendantId) => {
-    return request('/userAttendantFav/add', true, 'post', { token, attendantId })
+    return request(COMMON_BASE_URL + subDomain + '/userAttendantFav/add', false, 'post', { token, attendantId })
   },
   userAttendantFavCheck: (token, attendantId) => {
-    return request('/userAttendantFav/check', true, 'get', { token, attendantId })
+    return request(COMMON_BASE_URL + subDomain + '/userAttendantFav/check', false, 'get', { token, attendantId })
   },
   userAttendantFavList: (data) => {
-    return request('/userAttendantFav/list', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/userAttendantFav/list', false, 'post', data)
   },
   userAttendantFavDelete: (token, attendantId) => {
-    return request('/userAttendantFav/delete', true, 'post', { token, attendantId })
+    return request(COMMON_BASE_URL + subDomain + '/userAttendantFav/delete', false, 'post', { token, attendantId })
   },
   addComment: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/comment/add', false, 'post', data)
-  },
-  commentList: (data) => {
-    return request('/comment/list', true, 'post', data)
   },
   commentListV2: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/comment/list/v2', false, 'post', data)
@@ -1380,7 +1332,7 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/user/username/modifyPassword', false, 'post', data)
   },
   anonymousUserInfo: (id) => {
-    return request('/user/anonymous/info', true, 'get', { id })
+    return request(COMMON_BASE_URL + subDomain + '/user/anonymous/info', false, 'get', { id })
   },
   uniqueId: (type = '') => {
     return request(COMMON_BASE_URL + subDomain + '/uniqueId/get', false, 'get', { type })
@@ -1402,24 +1354,6 @@ module.exports = {
   },
   luckyInfoJoinLogs: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/luckyInfo/join/logs', false, 'post', data)
-  },
-  jsonList: (data) => {
-    return request('/json/list', true, 'post', data)
-  },
-  jsonListV2: (data) => {
-    return request('/json/list/v2', true, 'post', data)
-  },
-  jsonSet: (data) => {
-    return request('/json/set', true, 'post', data)
-  },
-  jsonDelete: (token, id) => {
-    return request('/json/delete', true, 'post', { token, id })
-  },
-  jsonTop: (token, id, isTop) => {
-    return request('/json/top', true, 'post', { token, id, isTop })
-  },
-  jsonHighlight: (token, id, isHighlight) => {
-    return request('/json/highlight', true, 'post', { token, id, isHighlight })
   },
   jsonListV3: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/json/list', true, 'post', data)
@@ -1443,14 +1377,11 @@ module.exports = {
   graphValidateCodeCheck: (key = Math.random(), code) => {
     return request(COMMON_BASE_URL + '/check', true, 'post', { key, code })
   },
-  shortUrl: (url = '') => {
-    return request('/common/short-url/shorten', false, 'post', { url })
-  },
   shortUrlV2: (content) => {
-    return request('/common/short-url/shorten/v2', false, 'post', { content })
+    return request(COMMON_BASE_URL + subDomain + '/common/short-url/shorten/v2', false, 'post', { content })
   },
   shortUrlExpand: (suffix) => {
-    return request('/common/short-url/expand', false, 'post', { suffix })
+    return request(COMMON_BASE_URL + subDomain + '/common/short-url/expand', false, 'post', { suffix })
   },
   smsValidateCode: (mobile, key = '', picCode = '') => {
     return request(COMMON_BASE_URL + subDomain + '/verification/sms/get', false, 'get', { mobile, key, picCode })
@@ -1468,16 +1399,16 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/verification/mail/check', false, 'post', { mail, code })
   },
   mapDistance: (lat1, lng1, lat2, lng2) => {
-    return request('/common/map/distance', false, 'get', { lat1, lng1, lat2, lng2 })
-  },
-  mapQQAddress: (location = '', coord_type = '5') => {
-    return request('/common/map/qq/address', false, 'get', { location, coord_type })
-  },
-  mapQQAddressV2: (key, location, coord_type = '5') => {
-    return request('/common/map/qq/address', false, 'get', { key, location, coord_type })
-  },
-  mapQQSearch: (data) => {
-    return request('/common/map/qq/search', false, 'post', data)
+    var dis = 0;
+    var radLat1 = toRadians(lat1);
+    var radLat2 = toRadians(lat2);
+    var deltaLat = radLat1 - radLat2;
+    var deltaLng = toRadians(lng1) - toRadians(lng2);
+    var dis = 2 * Math.asin(Math.sqrt(Math.pow(Math.sin(deltaLat / 2), 2) + Math.cos(radLat1) * Math.cos(radLat2) * Math.pow(Math.sin(deltaLng / 2), 2)));
+    return dis * 6378137;
+    function toRadians(d) {
+      return d * Math.PI / 180;
+    }
   },
   mapQQSearchV2: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/map/qq/search', false, 'post', data)
@@ -1496,18 +1427,6 @@ module.exports = {
   },
   mapAddressToGps: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/map/addressToGps', false, 'post', data)
-  },
-  virtualTraderList: (data) => {
-    return request('/virtualTrader/list', true, 'post', data)
-  },
-  virtualTraderDetail: (token, id) => {
-    return request('/virtualTrader/info', true, 'get', { token, id })
-  },
-  virtualTraderBuy: (token, id) => {
-    return request('/virtualTrader/buy', true, 'post', { token, id })
-  },
-  virtualTraderMyBuyLogs: (data) => {
-    return request('/virtualTrader/buy/logs', true, 'post', data)
   },
   virtualTraderListV2: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/virtualTrader/list', false, 'post', data)
@@ -1746,9 +1665,6 @@ module.exports = {
   cmsArticleFavCheck: (token, newsId) => {
     return request(CMS_BASE_URL + subDomain + '/cms/news/fav/check', false, 'get', { token, newsId })
   },
-  cmsArticleFavList: (data) => {
-    return request('/cms/news/fav/list', true, 'post', data)
-  },
   cmsArticleFavListV2: (data) => {
     return request(CMS_BASE_URL + subDomain + '/cms/news/fav/list/v2', false, 'post', data)
   },
@@ -1883,29 +1799,8 @@ module.exports = {
   siteStatisticsSaleroomYear: (year = '') => {
     return request(COMMON_BASE_URL + subDomain + '/site/statistics/saleroom/year', false, 'get', { year })
   },
-  bonusLog: (data) => {
-    return request('/bonusLog/list', true, 'post', data)
-  },
   bonusLogV2: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/bonusLog/list', false, 'post', data)
-  },
-  mtjAsset: (token) => {
-    return request('/mtj/asset', true, 'get', { token })
-  },
-  mtjSetting: () => {
-    return request('/mtj/setting', true, 'get')
-  },
-  mtjLogs: (data) => {
-    return request('/mtj/logs', true, 'post', data)
-  },
-  mtjStatistics: () => {
-    return request('/site/statistics/mjt', true, 'get')
-  },
-  mtjTransfer: (data) => {
-    return request('/mtj/transfer', true, 'post', data)
-  },
-  mtjTransferLogs: (data) => {
-    return request('/mtj/transfer/logs', true, 'post', data)
   },
   mtjAssetV2: (token) => {
     return request(COMMON_BASE_URL + subDomain + '/mtj/asset', true, 'get', { token })
@@ -1969,22 +1864,22 @@ module.exports = {
     })
   },
   cyTableToken: (tableId, key) => {
-    return request('/cyTable/token', true, 'post', {
+    return request(COMMON_BASE_URL + subDomain + '/cyTable/token', false, 'post', {
       id: tableId,
       k: key
     })
   },
   cyTableAddOrder: data => {
-    return request('/cyTable/add-order', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/cyTable/add-order', false, 'post', data)
   },
   cyTablePayOrder: data => {
-    return request('/cyTable/pay-order', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/cyTable/pay-order', false, 'post', data)
   },
   cyTableInfo: id => {
-    return request('/cyTable/info', true, 'get', { id })
+    return request(COMMON_BASE_URL + subDomain + '/cyTable/info', false, 'get', { id })
   },
   cyTableList: data => {
-    return request('/cyTable/list', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/cyTable/list', false, 'post', data)
   },
   goodsTimesSchedule: (goodsId = '', propertyChildIds = '', brandId = '', categoryId = '') => {
     return request(COMMON_BASE_URL + subDomain + '/shop/goods/times/schedule', false, 'post', { goodsId, propertyChildIds, brandId, categoryId })
@@ -2002,34 +1897,34 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/shop/goods/brand/detail', false, 'get', { id })
   },
   wxappServiceLogin: data => {
-    return request('/user/wxappService/login', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/user/wxappService/login', false, 'post', data)
   },
   wxappServiceLoginWxaMobile: data => {
-    return request('/user/wxappService/login/mobile', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/user/wxappService/login/mobile', false, 'post', data)
   },
   wxappServiceRegisterComplex: data => {
-    return request('/user/wxappService/register/complex', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/user/wxappService/register/complex', false, 'post', data)
   },
   wxappServiceRegisterSimple: data => {
-    return request('/user/wxappService/register/simple', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/user/wxappService/register/simple', false, 'post', data)
   },
   wxappServiceAuthorize: data => {
-    return request('/user/wxappService/authorize', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/user/wxappService/authorize', false, 'post', data)
   },
   wxappServiceBindMobile: data => {
-    return request('/user/wxappService/bindMobile', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/user/wxappService/bindMobile', false, 'post', data)
   },
   wxappServiceBindMobileV2: data => {
-    return request('/user/wxappService/bindMobile/v2', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/user/wxappService/bindMobile/v2', false, 'post', data)
   },
   wxappServiceBindOpenid: data => {
-    return request('/user/wxappService/bindOpenid', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/user/wxappService/bindOpenid', false, 'post', data)
   },
   wxappServiceEncryptedData: data => {
-    return request('/user/wxappService/decode/encryptedData', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/user/wxappService/decode/encryptedData', false, 'post', data)
   },
   trtcUserSig: token => {
-    return request('/trtc/userSig', true, 'get', { token })
+    return request(COMMON_BASE_URL + subDomain + '/trtc/userSig', false, 'get', { token })
   },
   setPayPassword: (token, pwd) => {
     return request(COMMON_BASE_URL + subDomain + '/user/paypwd/set', false, 'post', { token, pwd })
@@ -2054,18 +1949,6 @@ module.exports = {
   },
   momentsdetail: id => {
     return request(COMMON_BASE_URL + subDomain + '/moments/detail', false, 'get', { id })
-  },
-  goodsVisitLog: data => {
-    return request('/goods/visitLog', true, 'post', data)
-  },
-  goodsVisitLogAdd: data => {
-    return request('/goods/visitLog/add', true, 'post', data)
-  },
-  goodsVisitLogDelete: data => {
-    return request('/goods/visitLog/delete', true, 'post', data)
-  },
-  goodsVisitLogClear: token => {
-    return request('/goods/visitLog/clear', true, 'post', { token })
   },
   goodsVisitLogV2: data => {
     return request(COMMON_BASE_URL + subDomain + '/goods/visitLog', false, 'post', data)
@@ -2161,29 +2044,17 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/userBank/unbind', false, 'post', { token })
   },
   // 京东VOP相关接口
-  jdvopGoodsList: data => {
-    return request(`/jdvop/${merchantId}/goods/list`, false, 'post', data)
-  },
   jdvopGoodsListV2: data => {
     return request(`https://jdvop.apifm.com/jdvop/${merchantId}/goods/list`, false, 'post', data)
   },
   jdvopGoodsListV3: data => {
     return request(`https://jdvop.apifm.com/jdvop/${merchantId}/goods/v2/list`, false, 'post', data)
   },
-  jdvopGoodsCheckCanBuy: data => {
-    return request(`/jdvop/${merchantId}/goods/checkCanBuy`, false, 'post', data)
-  },
   jdvopGoodsCheckCanBuyV2: data => {
     return request(`https://jdvop.apifm.com/jdvop/${merchantId}/goods/checkCanBuy`, false, 'post', data)
   },
   jdvopGoodsCheckCanBuyV3: data => {
     return request(`https://jdvop.apifm.com/jdvop/${merchantId}/goods/v2/getSkusAllSaleState`, false, 'post', data)
-  },
-  jdvopGoodsDetail: goodsId => {
-    return request(`/jdvop/${merchantId}/goods/detail`, false, 'get', {
-      skuId: goodsId,
-      queryExts: 'wxintroduction'
-    })
   },
   jdvopGoodsDetailV2: goodsId => {
     return request(`https://jdvop.apifm.com/jdvop/${merchantId}/goods/detail`, false, 'get', {
@@ -2208,30 +2079,30 @@ module.exports = {
     return request(`https://jdvop.apifm.com/jdvop/${merchantId}/goods/v2/checkSkuSaleList`, false, 'get', { skuId })
   },
   jdvopCartInfo: token => {
-    return request(`/jdvop/${merchantId}/shopping-cart/info`, false, 'get', {
+    return request(`https://jdvop.apifm.com/jdvop/${merchantId}/shopping-cart/info`, false, 'get', {
       token
     })
   },
   jdvopCartAdd: data => {
-    return request(`/jdvop/${merchantId}/shopping-cart/add`, false, 'post', data)
+    return request(`https://jdvop.apifm.com/jdvop/${merchantId}/shopping-cart/add`, false, 'post', data)
   },
   jdvopCartModifyNumber: (token, key, number) => {
-    return request(`/jdvop/${merchantId}/shopping-cart/modifyNumber`, false, 'post', {
+    return request(`https://jdvop.apifm.com/jdvop/${merchantId}/shopping-cart/modifyNumber`, false, 'post', {
       token, key, number
     })
   },
   jdvopCartSelect: (token, key, selected) => {
-    return request(`/jdvop/${merchantId}/shopping-cart/select`, false, 'post', {
+    return request(`https://jdvop.apifm.com/jdvop/${merchantId}/shopping-cart/select`, false, 'post', {
       token, key, selected
     })
   },
   jdvopCartRemove: (token, key) => {
-    return request(`/jdvop/${merchantId}/shopping-cart/remove`, false, 'post', {
+    return request(`https://jdvop.apifm.com/jdvop/${merchantId}/shopping-cart/remove`, false, 'post', {
       token, key
     })
   },
   jdvopCartEmpty: token => {
-    return request(`/jdvop/${merchantId}/shopping-cart/empty`, false, 'post', {
+    return request(`https://jdvop.apifm.com/jdvop/${merchantId}/shopping-cart/empty`, false, 'post', {
       token
     })
   },
@@ -2272,13 +2143,6 @@ module.exports = {
     return request(`https://jdvop.apifm.com/jdvop/46/category/list`, false, 'get', {
       pid
     })
-  },
-  // 商家从区管进货
-  jdvopJinhuoGoods: data => {
-    return request('/vop/goods/list', true, 'post', data)
-  },
-  jdvopJinhuoGoodsDetail: (token, skuId) => {
-    return request('/vop/goods/detail', true, 'get', { token, skuId })
   },
   // cps
   cpsJdGoodsCategory: (parentId, grade) => {
@@ -2395,41 +2259,6 @@ module.exports = {
   collectCardUnBind: (token, id, smsCode) => {
     return request(COMMON_BASE_URL + subDomain + '/collectCard/unbind', false, 'post', { token, id, smsCode })
   },
-  // 其他
-  bengenSaleTongjiList: data => {
-    return request('/bengenSaleTongji/list', true, 'post', data)
-  },
-  bengenSaleTongjiRank: data => {
-    return request('/bengenSaleTongji/rank', true, 'get', data)
-  },
-  // 购买课程
-  courseInfoList: data => {
-    return request('/courseInfo/list', true, 'post', data)
-  },
-  courseInfo: id => {
-    return request('/courseInfo/info', true, 'get', { id })
-  },
-  courseBuyLogPublic: data => {
-    return request('/courseBuyLog/public', true, 'post', data)
-  },
-  courseBuyLogMy: data => {
-    return request('/courseBuyLog/my', true, 'post', data)
-  },
-  courseInfoBuy: data => {
-    return request('/courseBuyLog/buy', true, 'post', data)
-  },
-  courseInfoBuyLogPay: (token, orderId) => {
-    return request('/courseBuyLog/pay', true, 'post', { token, orderId })
-  },
-  courseInfoBuyLogDetail: (token, id, hxNumber = '') => {
-    return request('/courseBuyLog/detail', true, 'get', { token, id, hxNumber })
-  },
-  courseInfoBuyLogClose: (token, orderId) => {
-    return request('/courseBuyLog/close', true, 'post', { token, orderId })
-  },
-  courseInfoBuyLogDelete: (token, orderId) => {
-    return request('/courseBuyLog/del', true, 'post', { token, orderId })
-  },
   courseInfoListV2: data => {
     return request(COMMON_BASE_URL + subDomain + '/courseInfo/list', false, 'post', data)
   },
@@ -2484,17 +2313,20 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/jicunGoods/detail', false, 'get', data)
   },
   // stripe
-  stripeAddCard: function stripeAddCard(data) {
-    return request('/pay/stripe/addCard', true, 'post', data);
+  stripeAddCard: data => {
+    return request(COMMON_BASE_URL + subDomain + '/pay/stripe/addCard', false, 'post', data);
   },
-  stripeCardList: function stripeCardList(token) {
-    return request('/pay/stripe/cardList', true, 'get', { token });
+  stripeCardList: token => {
+    return request(COMMON_BASE_URL + subDomain + '/pay/stripe/cardList', false, 'get', { token });
   },
-  stripeDelCard: function stripeDelCard(token, cardId) {
-    return request('/pay/stripe/deleteCard', true, 'post', { token, cardId });
+  stripeDelCard: (token, cardId) => {
+    return request(COMMON_BASE_URL + subDomain + '/pay/stripe/deleteCard', false, 'post', { token, cardId });
   },
-  stripeCharge: function stripeCharge(data) {
-    return request('/pay/stripe/charge', true, 'post', data);
+  stripeCharge: data => {
+    return request(COMMON_BASE_URL + subDomain + '/pay/stripe/charge', false, 'post', data);
+  },
+  stripeWebPay: data => {
+    return request(COMMON_BASE_URL + subDomain + '/pay/stripe/pay', false, 'post', data);
   },
   // ocr
   ocrBusinessLicense: imageUrl => {
@@ -2582,12 +2414,6 @@ module.exports = {
   },
   aliappGetMobile: (encryptedData) => {
     return request('/user/aliapp/getMobile', true, 'post', { encryptedData })
-  },
-  tempDataSet: (key, content) => {
-    return request('/tempData/set', true, 'post', { key, content })
-  },
-  tempDataGet: key => {
-    return request('/tempData/get', true, 'get', { key })
   },
   tempDataSetV2: (key, content) => {
     return request(COMMON_BASE_URL + merchantId + '/tempData/set', false, 'post', { key, content })
@@ -2685,15 +2511,6 @@ module.exports = {
   },
   organizePanDelete: data => {
     return request(CMS_BASE_URL + subDomain + '/organizePan/del', true, 'post', data)
-  },
-  newsExtFieldList: (token, organizeId, newsId) => {
-    return request('/newsExtField/extFields', true, 'get', { token, organizeId, newsId })
-  },
-  newsExtFieldDynamic: (token, newsId) => {
-    return request('/newsExtField/dynamic', true, 'get', { token, newsId })
-  },
-  newsExtFieldSet: data => {
-    return request('/newsExtField/setField', true, 'post', data)
   },
   newsExtFieldInit: data => {
     return request(CMS_BASE_URL + subDomain + '/newsExtField/initFields', true, 'post', data)
@@ -2894,19 +2711,19 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/wxTemplateNumber/subscribe', false, 'post', data)
   },
   errandsTaskPublish: (data) => {
-    return request('/errandsTask/publish', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/errandsTask/publish', false, 'post', data)
   },
   errandsTaskPay: (data) => {
-    return request('/errandsTask/pay', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/errandsTask/pay', false, 'post', data)
   },
   errandsTaskAccept: (data) => {
-    return request('/errandsTask/accept', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/errandsTask/accept', false, 'post', data)
   },
   errandsTaskFinish: (data) => {
-    return request('/errandsTask/finish', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/errandsTask/finish', false, 'post', data)
   },
   errandsTaskSuccess: (data) => {
-    return request('/errandsTask/success', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/errandsTask/success', false, 'post', data)
   },
   activityVoteInfoList: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/activityVoteInfo/list', false, 'post', data)
@@ -2936,7 +2753,7 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/activityVoteInfo/balance', false, 'get', { token, activityId })
   },
   stringsToPlainText: (content, len = '') => {
-    return request('/common/strings/plainText', true, 'post', { content, len })
+    return request(COMMON_BASE_URL + subDomain + '/common/strings/plainText', false, 'post', { content, len })
   },
   blindBoxFriendsMatch: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/blindBoxFriends/match', false, 'post', data)
