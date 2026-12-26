@@ -2815,6 +2815,9 @@ module.exports = {
   volcesArkChatCompletionResult: (key) => {
     return request(COMMON_BASE_URL + subDomain + '/volcesArk/result', false, 'get', { key })
   },
+  knowledgeSearch: (kbId, apiKey, content) => {
+    return request(COMMON_BASE_URL + subDomain + '/' + kbId + '/knowledge/search', false, 'post', { apiKey, content })
+  },
   fsmSetting: () => {
     return request(COMMON_BASE_URL + subDomain + '/fsm/setting', false, 'get')
   },
