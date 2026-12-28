@@ -1371,11 +1371,11 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/json/highlight', true, 'post', data)
   },
   graphValidateCodeUrl: (key = Math.random()) => {
-    const _url = COMMON_BASE_URL + '/code?key=' + key
+    const _url = COMMON_BASE_URL + 'code?k=' + key
     return _url
   },
   graphValidateCodeCheck: (key = Math.random(), code) => {
-    return request(COMMON_BASE_URL + '/check', true, 'post', { key, code })
+    return request(COMMON_BASE_URL + 'check', true, 'post', { key, code })
   },
   shortUrlV2: (content) => {
     return request(COMMON_BASE_URL + subDomain + '/common/short-url/shorten/v2', false, 'post', { content })
